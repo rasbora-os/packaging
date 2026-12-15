@@ -43,8 +43,8 @@ Depends: cutefish-toolkit,
 Recommends: appmenu-gtk3-module,
             xwayland,
             pipewire-bin
-Description: CutefishOS Wayland compositor and desktop shell
- The Cutefish desktop's display server: DRM/KMS output, input, window
+Description: Rasbora Wayland compositor and desktop shell
+ The Rasbora desktop's display server: DRM/KMS output, input, window
  management, server-side decorations, animations and the lock screen, with
  the menu bar, dock, launcher, notifications and screen capture built in.
  X11 applications run through Xwayland when it is installed.

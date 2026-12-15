@@ -33,4 +33,4 @@ Depends: udisks2,
          cutefish-framework,
          ${misc:Depends},
          ${shlibs:Depends}
-Description: CutefishOS File Manager
+Description: Rasbora File Manager

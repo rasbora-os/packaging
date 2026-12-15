@@ -18,7 +18,7 @@ Description: libghostty-vt as a static library for building cutefish-terminal
  screens, scrollback, modes and colours, with render state, selection,
  search and the encoding of keys, the mouse and pastes.
  .
- This package holds it only for building Cutefish: a static library and
+ This package holds it only for building Rasbora: a static library and
  headers in directories of their own and the pkg-config module
  cutefish-ghostty-vt, none of which a distribution's libghostty-vt uses, so
  both can be installed together. Nothing of it is needed at run time.

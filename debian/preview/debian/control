@@ -18,4 +18,4 @@ Depends: cutefish-toolkit,
          cutefish-framework,
          ${misc:Depends},
          ${shlibs:Depends}
-Description: CutefishOS Preview
+Description: Rasbora Preview

@@ -27,4 +27,4 @@ Depends: power-profiles-daemon,
          cutefish-wallpapers,
          ${misc:Depends},
          ${shlibs:Depends}
-Description: Cutefish Settings
+Description: Rasbora Settings

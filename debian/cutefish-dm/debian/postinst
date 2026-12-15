@@ -8,7 +8,7 @@ case "$1" in
         # The login screen's own user; it owns nothing but its home.
         if ! getent passwd cutefish-greeter >/dev/null; then
             adduser --system --group --home /var/lib/cutefish-greeter \
-                --gecos "Cutefish login screen" --quiet cutefish-greeter
+                --gecos "Rasbora login screen" --quiet cutefish-greeter
         fi
         mkdir -p /var/lib/cutefish-dm
     ;;

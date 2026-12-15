@@ -19,6 +19,6 @@ Depends: cutefish-toolkit,
          util-linux,
          ${misc:Depends},
          ${shlibs:Depends}
-Description: Cutefish installer
- Installs Cutefish from the live system onto a disk. It is meant for the live
+Description: Rasbora installer
+ Installs Rasbora from the live system onto a disk. It is meant for the live
  image only: installing the system removes it.

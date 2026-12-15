@@ -17,4 +17,4 @@ Depends: cutefish-toolkit,
          libmpv2,
          ${misc:Depends},
          ${shlibs:Depends}
-Description: CutefishOS Video Player
+Description: Rasbora Video Player

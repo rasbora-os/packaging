@@ -24,6 +24,6 @@ Depends: xdg-desktop-portal,
          ${misc:Depends},
          ${shlibs:Depends}
 Recommends: cutefish-compositor
-Description: xdg-desktop-portal backend for Cutefish
+Description: xdg-desktop-portal backend for Rasbora
  File chooser, screenshot, screen cast and the other desktop portals of the
- Cutefish desktop, for sandboxed and other applications.
+ Rasbora desktop, for sandboxed and other applications.

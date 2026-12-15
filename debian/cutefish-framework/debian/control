@@ -38,4 +38,4 @@ Depends: cutefish-toolkit,
          ${shlibs:Depends}
 Breaks: libcutefish
 Replaces: libcutefish
-Description: CutefishOS Framework
+Description: Rasbora Framework

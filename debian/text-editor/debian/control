@@ -16,4 +16,4 @@ Architecture: any
 Depends: cutefish-toolkit,
          ${misc:Depends},
          ${shlibs:Depends}
-Description: CutefishOS Text Editor
+Description: Rasbora Text Editor

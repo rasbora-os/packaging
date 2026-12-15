@@ -13,4 +13,4 @@ Architecture: any
 Depends: cutefish-toolkit,
          ${misc:Depends},
          ${shlibs:Depends}
-Description: CutefishOS Calculator
+Description: Rasbora Calculator

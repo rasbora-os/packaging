@@ -38,4 +38,4 @@ Depends: accountsservice,
          ${shlibs:Depends}
 Recommends: va-driver-all | va-driver,
             systemd-coredump
-Description: CutefishOS System Components
+Description: Rasbora System Components

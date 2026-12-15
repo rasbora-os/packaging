@@ -10,4 +10,4 @@ Homepage: https://github.com/cutefishos/wallpapers
 Package: cutefish-wallpapers
 Architecture: all
 Depends: ${misc:Depends}
-Description: CutefishOS Wallpapers
+Description: Rasbora Wallpapers

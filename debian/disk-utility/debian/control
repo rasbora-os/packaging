@@ -21,7 +21,7 @@ Depends: cutefish-toolkit,
          xfsprogs,
          ${misc:Depends},
          ${shlibs:Depends}
-Description: CutefishOS Disk Utility
+Description: Rasbora Disk Utility
  Lists the disks, volumes and disk images, and mounts, erases, partitions,
  checks and repairs them. The disks come from UDisks2; each filesystem it
  formats needs the tools of its own package, all of which this one pulls in.

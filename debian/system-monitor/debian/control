@@ -15,4 +15,4 @@ Architecture: any
 Depends: cutefish-toolkit,
          ${misc:Depends},
          ${shlibs:Depends}
-Description: CutefishOS System Monitor
+Description: Rasbora System Monitor

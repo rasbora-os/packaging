@@ -17,7 +17,7 @@ Depends: cutefish-toolkit,
          tzdata,
          ${misc:Depends},
          ${shlibs:Depends}
-Description: CutefishOS Clock
+Description: Rasbora Clock
  World clock, alarms, stopwatch and timers. Alarms and timers ring from
  cutefish-clock-alarms, a small service started with the session, while the
  window is closed.

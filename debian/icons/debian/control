@@ -13,5 +13,5 @@ Homepage: https://github.com/cutefishos/icons
 Package: cutefish-icon-theme
 Architecture: all
 Depends: ${misc:Depends}
-Description: CutefishOS icon theme
- CutefishOS icon theme based on Colloid-icon-theme.
+Description: Rasbora icon theme
+ Rasbora icon theme based on Colloid-icon-theme.

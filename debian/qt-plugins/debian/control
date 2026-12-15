@@ -22,4 +22,4 @@ Package: cutefish-qt-plugins
 Architecture: any
 Depends: ${misc:Depends},
          ${shlibs:Depends}
-Description: CutefishOS Qt Plugins
+Description: Rasbora Qt Plugins

@@ -17,4 +17,4 @@ Architecture: any
 Depends: cutefish-toolkit,
          ${misc:Depends},
          ${shlibs:Depends}
-Description: CutefishOS Calendar
+Description: Rasbora Calendar

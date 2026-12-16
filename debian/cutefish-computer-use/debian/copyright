@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: cutefish-computer-use
-Source: https://github.com/cutefishos/cutefish-computer-use
+Source: https://github.com/rasbora-os/rasbora-computer-use
 
 Files: *
 Copyright: 2026 Reion Wong <reionwong@gmail.com>

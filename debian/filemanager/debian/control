@@ -21,7 +21,7 @@ Build-Depends: cmake,
                pkg-config,
                zlib1g-dev
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/filemanager
+Homepage: https://github.com/rasbora-os/filemanager
 
 Package: cutefish-filemanager
 Architecture: any

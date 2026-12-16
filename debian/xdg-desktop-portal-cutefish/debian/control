@@ -14,7 +14,7 @@ Build-Depends: cmake,
                libpipewire-0.3-dev,
                libsystemd-dev
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/xdg-desktop-portal-cutefish
+Homepage: https://github.com/rasbora-os/xdg-desktop-portal-rasbora
 
 Package: xdg-desktop-portal-cutefish
 Architecture: any

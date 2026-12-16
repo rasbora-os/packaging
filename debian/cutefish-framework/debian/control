@@ -21,7 +21,7 @@ Build-Depends: cmake,
                pkg-config,
                zlib1g-dev
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/cutefish-framework
+Homepage: https://github.com/rasbora-os/rasbora-framework
 
 Package: cutefish-framework
 Architecture: any

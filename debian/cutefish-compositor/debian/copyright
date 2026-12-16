@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: cutefish-compositor
-Source: https://github.com/cutefishos/cutefish-compositor
+Source: https://github.com/rasbora-os/rasbora-compositor
 
 Files: *
 Copyright: 2012-2023 The Chromium Authors

@@ -10,7 +10,7 @@ Build-Depends: cmake,
                libxkbcommon-dev,
                pkg-config
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/terminal
+Homepage: https://github.com/rasbora-os/terminal
 
 Package: cutefish-terminal
 Architecture: any

@@ -9,7 +9,7 @@ Build-Depends: cmake,
                libpcre2-dev,
                pkg-config
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/text-editor
+Homepage: https://github.com/rasbora-os/text-editor
 
 Package: cutefish-text-editor
 Architecture: any

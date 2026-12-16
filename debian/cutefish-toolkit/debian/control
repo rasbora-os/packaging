@@ -29,7 +29,7 @@ Build-Depends: cmake,
                libheif-dev,
                libjxl-dev
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/cutefish-toolkit
+Homepage: https://github.com/rasbora-os/rasbora-toolkit
 
 Package: cutefish-toolkit
 Architecture: any

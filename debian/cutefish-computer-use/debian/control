@@ -21,7 +21,7 @@ Build-Depends: debhelper-compat (= 13),
                librust-wayland-scanner-dev (>= 0.31)
 Standards-Version: 4.7.2
 Rules-Requires-Root: no
-Homepage: https://github.com/cutefishos/cutefish-computer-use
+Homepage: https://github.com/rasbora-os/rasbora-computer-use
 
 Package: cutefish-computer-use
 Architecture: any

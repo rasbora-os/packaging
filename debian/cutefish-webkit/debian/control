@@ -42,7 +42,7 @@ Build-Depends: cmake,
                bubblewrap,
                xdg-dbus-proxy
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/cutefish-webkit
+Homepage: https://github.com/rasbora-os/rasbora-webkit
 
 Package: cutefish-webkit
 Architecture: any

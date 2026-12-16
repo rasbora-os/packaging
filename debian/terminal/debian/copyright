@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: cutefish-terminal
-Source: https://github.com/cutefishos/terminal
+Source: https://github.com/rasbora-os/terminal
 Comment: cutefish-terminal links libghostty-vt statically, built from
  cutefish-ghostty-vt, so the binary also holds:
  libghostty-vt: 2024 Mitchell Hashimoto, Ghostty contributors; MIT.

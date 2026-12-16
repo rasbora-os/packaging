@@ -8,7 +8,7 @@ Build-Depends: cmake (>= 3.22),
                libpam0g-dev,
                libsystemd-dev
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/cutefish-dm
+Homepage: https://github.com/rasbora-os/rasbora-dm
 
 Package: cutefish-dm
 Architecture: any

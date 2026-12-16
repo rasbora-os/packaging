@@ -9,7 +9,7 @@ Build-Depends: cmake,
                libmpv-dev (>= 0.35),
                pkg-config
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/video-player
+Homepage: https://github.com/rasbora-os/video-player
 
 Package: cutefish-video-player
 Architecture: any

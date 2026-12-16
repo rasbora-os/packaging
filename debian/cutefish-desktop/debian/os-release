@@ -5,5 +5,5 @@ VERSION="@VERSION@"
 VERSION_CODENAME=trixie
 ID=cutefish
 ID_LIKE=debian
-HOME_URL="https://github.com/chengzhi23/cutefish"
-BUG_REPORT_URL="https://github.com/chengzhi23/cutefish/issues"
+HOME_URL="https://github.com/rasbora-os/rasbora"
+BUG_REPORT_URL="https://github.com/rasbora-os/rasbora/issues"

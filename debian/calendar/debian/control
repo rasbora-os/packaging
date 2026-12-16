@@ -10,7 +10,7 @@ Build-Depends: cmake,
                libicu-dev,
                pkg-config
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/calendar
+Homepage: https://github.com/rasbora-os/calendar
 
 Package: cutefish-calendar
 Architecture: any

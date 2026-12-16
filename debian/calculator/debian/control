@@ -6,7 +6,7 @@ Build-Depends: cmake,
                debhelper-compat (= 13),
                cutefish-toolkit
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/calculator
+Homepage: https://github.com/rasbora-os/calculator
 
 Package: cutefish-calculator
 Architecture: any

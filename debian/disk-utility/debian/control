@@ -6,7 +6,7 @@ Build-Depends: cmake,
                debhelper-compat (= 13),
                cutefish-toolkit
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/disk-utility
+Homepage: https://github.com/rasbora-os/disk-utility
 
 Package: cutefish-disk-utility
 Architecture: any

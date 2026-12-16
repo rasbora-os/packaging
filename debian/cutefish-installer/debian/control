@@ -7,7 +7,7 @@ Build-Depends: cmake,
                cutefish-toolkit,
                pkg-config
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/cutefish-installer
+Homepage: https://github.com/rasbora-os/rasbora-installer
 
 Package: cutefish-installer
 Architecture: any

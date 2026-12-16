@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: cutefish-desktop
-Source: https://github.com/cutefishos/packaging
+Source: https://github.com/rasbora-os/packaging
 
 Files: *
 Copyright: 2026 Reion Wong <reionwong@gmail.com>

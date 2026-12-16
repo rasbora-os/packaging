@@ -10,7 +10,7 @@ Build-Depends: cmake,
                libpng-dev,
                pkg-config
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/preview
+Homepage: https://github.com/rasbora-os/preview
 
 Package: cutefish-preview
 Architecture: any

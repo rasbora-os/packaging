@@ -17,7 +17,7 @@ Build-Depends: cmake,
                libxkbcommon-dev,
                pkg-config
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/settings
+Homepage: https://github.com/rasbora-os/settings
 
 Package: cutefish-settings
 Architecture: any

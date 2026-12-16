@@ -8,7 +8,7 @@ Build-Depends:
     debhelper-compat (= 13),
     gtk-update-icon-cache
 Rules-Requires-Root: no
-Homepage: https://github.com/cutefishos/icons
+Homepage: https://github.com/rasbora-os/icons
 
 Package: cutefish-icon-theme
 Architecture: all

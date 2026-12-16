@@ -9,7 +9,7 @@ Build-Depends: cmake,
                libpipewire-0.3-dev,
                pkg-config
 Standards-Version: 4.7.2
-Homepage: https://github.com/cutefishos/clock
+Homepage: https://github.com/rasbora-os/clock
 
 Package: cutefish-clock
 Architecture: any

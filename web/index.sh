@@ -98,8 +98,7 @@ features() {
 <div class="tabs" data-tabs role="tablist">
 <button type="button" role="tab" aria-selected="true" data-show="feature-conversations"><span class="name">Your agent conversations<span class="tag">New</span></span><span class="about">Search everything you and Claude Code or Codex said, from the terminal or their apps. Return picks up where you left off.</span></button>
 <button type="button" role="tab" aria-selected="false" data-show="feature-search"><span class="name">Quick Search<span class="tag">New</span></span><span class="about">Meta+Space for apps, Settings pages and sums, accents or not.</span></button>
-<button type="button" role="tab" aria-selected="false" data-show="feature-shortcuts"><span class="name">Shortcuts that run anything<span class="tag">New</span></span><span class="about">Bind any command to any keys in Settings.</span></button>
-<button type="button" role="tab" aria-selected="false" data-show="feature-nvidia"><span class="name">At home on NVIDIA<span class="tag">Fixed</span></span><span class="about">A picture on the first boot, and no shader compile on the next.</span></button>
+<button type="button" role="tab" aria-selected="false" data-show="feature-nvidia"><span class="name">Faster start on NVIDIA<span class="tag">New</span></span><span class="about">The first frame in under half a second, with no shader compile after the first start.</span></button>
 <button type="button" role="tab" aria-selected="false" data-show="feature-control"><span class="name">Agents at the controls<span class="tag">From Cutefish</span></span><span class="about">Let an agent use the computer, after asking, with Stop always in reach.</span></button>
 </div>
 <div class="view">
@@ -114,17 +113,13 @@ features() {
 <div><b>Sums</b> answered as you type: 1440 / 3 = 480</div>
 <div><b>No accents needed</b>: “cai dat” finds “Cài đặt”</div>
 </div>
-<figure id="feature-shortcuts" hidden>
-<img src="/images/shortcuts.png" width="1350" height="1230" alt="Settings, Keyboard Shortcuts, with Show Quick Search on Meta+Space">
-<figcaption>Add a shortcut, give it any command, change or delete it later.</figcaption>
-</figure>
 <div id="feature-nvidia" class="bars" hidden>
 <p class="label">GTX 1660 SUPER · driver 595 · shader cache emptied</p>
 <p class="note">From start to the first frame</p>
 <div class="bar"><div class="legend"><span>Cutefish</span><b>4.1 s</b></div><div class="track"><div class="fill" style="width: 100%"></div></div></div>
 <div class="bar"><div class="legend"><span>Rasbora, from the second start</span><b>0.43 s</b></div><div class="track"><div class="fill ours" style="width: 10.5%"></div></div></div>
-<p class="after">Linked programs are kept as driver binaries in ~/.cache, and NVIDIA's GBM now gets
-the explicit modifier list it needs, so Debian 13's NVIDIA driver no longer leaves a black screen.</p>
+<p class="after">The renderer's linked programs are kept as driver binaries in ~/.cache, so the
+compositor and the login screen skip NVIDIA's shader compiler on every start after the first.</p>
 </div>
 <div id="feature-control" class="dialog" hidden>
 <h3>Let “Claude Code” control this computer?</h3>

@@ -7,7 +7,7 @@
 # pool is, for debian/publish.sh --add. Each file is checked against the
 # SHA-256 the suite's indexes give it.
 #
-#   debian/fetch-published.sh https://download.cutefish.org/debian trixie-nightly published/ settings clock
+#   debian/fetch-published.sh https://rasbora.rootxploit.io.vn/debian trixie-nightly published/ settings clock
 set -Eeuo pipefail
 
 PACKAGING="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

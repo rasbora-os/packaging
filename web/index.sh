@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Writes the front page of download.cutefish.org to standard output, with
+# Writes the front page of rasbora.rootxploit.io.vn to standard output, with
 # one download per published ISO: NAME.iso of SIZE bytes for ARCH, built at
-# DATE.
+# DATE, in the release directory URL.
 #
-#   web/index.sh [ARCH NAME SIZE DATE]...
+#   web/index.sh [ARCH NAME SIZE DATE URL]...
 set -Eeuo pipefail
 
-FINGERPRINT="5F52 7F0C B976 4BA0 AF99  BAE5 F4A4 30BC 9E10 91A7"
-BLOG="https://cutefish.org/blog/how-cutefish-is-built/"
+FINGERPRINT="9010 417C E59E A4CC E377  83C1 B06C 76A4 65B2 EE73"
+REPOSITORY="https://github.com/rasbora-os/packaging"
 VERSION="$(awk '$1 == "cutefish-desktop" { print $2 }' "$(dirname "$0")/../versions")"
 
 header() {
@@ -66,9 +66,11 @@ footer() {
   cat << EOF
 <footer>
 Built and published by
-<a href="https://github.com/cutefishos/packaging/actions">GitHub Actions</a>
-from <a href="https://github.com/cutefishos/packaging">cutefishos/packaging</a>.
-See <a href="$BLOG">how Cutefish packages are built</a>.
+<a href="$REPOSITORY/actions">GitHub Actions</a>
+from <a href="$REPOSITORY">rasbora-os/packaging</a>.
+Rasbora is an independently maintained fork of
+<a href="https://github.com/cutefishos/cutefish">Cutefish</a>; it is not
+affiliated with or endorsed by the Cutefish project.
 </footer>
 </main>
 <script>
@@ -86,44 +88,41 @@ EOF
 }
 
 root() {
-  header "Cutefish Downloads"
+  header "Rasbora Downloads"
   cat << EOF
-<h1>Cutefish Downloads</h1>
-<p class="lead">Live ISOs of Cutefish and the APT repository of Cutefish
-Desktop, built from the latest code every night. Nothing here is an official
+<h1>Rasbora Downloads</h1>
+<p class="lead">Live ISOs of Rasbora and the APT repository of the Rasbora
+desktop, built from the latest code every night. Nothing here is an official
 release yet.</p>
 
-<h2>Cutefish $VERSION nightly ISO</h2>
-<p>The newest live ISO of Cutefish $VERSION on Debian 13, built from the latest code: try
-Cutefish from a USB stick and install it from there. It is meant for testing;
-only the newest one is kept.</p>
+<h2>Rasbora $VERSION nightly ISO</h2>
+<p>The newest live ISO of Rasbora $VERSION on Debian 13, built from the latest code: try
+Rasbora from a USB stick and install it from there. It is meant for testing;
+<a href="$REPOSITORY/releases">the releases</a> keep the last few.</p>
 EOF
-  while (( $# >= 4 )); do
-    iso_file "$1" "$2" "$3" "$4"
-    shift 4
+  while (( $# >= 5 )); do
+    iso_file "$1" "$2" "$3" "$4" "$5"
+    shift 5
   done
   cat << EOF
-<p>Compare the checksum, then verify that the ISO was built by the Cutefish
+<p>Compare the checksum, then verify that the ISO was built by the Rasbora
 workflow and not changed since, with the
 <a href="https://cli.github.com/">GitHub CLI</a> 2.49 or later:</p>
 <pre><code>sha256sum -c NAME.iso.sha256
-gh attestation verify NAME.iso --repo cutefishos/packaging</code></pre>
-<p><a href="/iso/nightly/LATEST-amd64">LATEST-amd64</a> and
-<a href="/iso/nightly/LATEST-arm64">LATEST-arm64</a> always name the newest ISO,
-for scripts.</p>
+gh attestation verify NAME.iso --repo rasbora-os/packaging</code></pre>
 
 <h2>APT repository for Debian 13</h2>
-<p>To add Cutefish Desktop to Debian 13 (trixie) on amd64 or arm64, download the key,
+<p>To add the Rasbora desktop to Debian 13 (trixie) on amd64 or arm64, download the key,
 check that its fingerprint is the one below, and add the repository:</p>
-<pre><code>sudo curl -fsSLo /etc/apt/keyrings/cutefish.asc https://download.cutefish.org/debian/cutefish.asc
-gpg --show-keys /etc/apt/keyrings/cutefish.asc
-echo "deb [signed-by=/etc/apt/keyrings/cutefish.asc] https://download.cutefish.org/debian trixie-nightly main" \\
-  | sudo tee /etc/apt/sources.list.d/cutefish.list
+<pre><code>sudo curl -fsSLo /etc/apt/keyrings/rasbora.asc https://rasbora.rootxploit.io.vn/debian/rasbora.asc
+gpg --show-keys /etc/apt/keyrings/rasbora.asc
+echo "deb [signed-by=/etc/apt/keyrings/rasbora.asc] https://rasbora.rootxploit.io.vn/debian trixie-nightly main" \\
+  | sudo tee /etc/apt/sources.list.d/rasbora.list
 sudo apt update
 sudo apt install cutefish-desktop</code></pre>
 
 <h2>Signing key</h2>
-<pre><code>Cutefish Archive &lt;reionwong@gmail.com&gt;
+<pre><code>Rasbora Archive
 ed25519, fingerprint $FINGERPRINT</code></pre>
 <p>Only the build workflow can sign with it.</p>
 
@@ -132,26 +131,26 @@ ed25519, fingerprint $FINGERPRINT</code></pre>
 project the newest build used, and
 <a href="/debian/dists/trixie-nightly/SHA256SUMS">SHA256SUMS</a> the checksum of every
 file it made. Each file also has a
-<a href="https://github.com/cutefishos/packaging/attestations">build provenance attestation</a>.</p>
+<a href="$REPOSITORY/attestations">build provenance attestation</a>.</p>
 EOF
   footer
 }
 
 iso_file() {
-  local arch="$1" name="$2" size="$3" built stamp human
+  local arch="$1" name="$2" size="$3" url="$5" built stamp human
   built="$(date -u -d "$4" '+%B %-d, %Y, %H:%M UTC')"
   stamp="$(date -u -d "$4" '+%Y-%m-%dT%H:%M:%SZ')"
   human="$(awk -v b="$size" 'BEGIN { printf "%.2f GB", b / 1e9 }')"
 
   cat << EOF
 <div class="file">
-<div class="name"><a href="/iso/nightly/$name.iso">$name.iso</a></div>
+<div class="name"><a href="$url/$name.iso">$name.iso</a></div>
 <div class="meta">$arch &middot; $human &middot; built <time datetime="$stamp">$built</time> &middot;
-<a href="/iso/nightly/$name.iso.sha256">SHA-256</a> &middot;
-<a href="/iso/nightly/$name.packages">package list</a></div>
+<a href="$url/$name.iso.sha256">SHA-256</a> &middot;
+<a href="$url/$name.packages">package list</a></div>
 </div>
 EOF
 }
 
-(( $# % 4 == 0 )) || { echo "Usage: web/index.sh [ARCH NAME SIZE DATE]..." >&2; exit 1; }
+(( $# % 5 == 0 )) || { echo "Usage: web/index.sh [ARCH NAME SIZE DATE URL]..." >&2; exit 1; }
 root "$@"

@@ -26,8 +26,8 @@ concurrency:
 
 env:
   SUITE: trixie-nightly
-  BUCKET: cutefish-deb
-  PUBLISHED: https://download.cutefish.org/debian
+  BUCKET: rasbora-deb
+  PUBLISHED: https://rasbora.rootxploit.io.vn/debian
 
 jobs:
   changes:
@@ -59,7 +59,7 @@ jobs:
             grep -qs native "debian/$project/debian/source/format" && continue
             # Built from a pinned release, which the packaging commit names.
             [[ -f "debian/$project/upstream" ]] && continue
-            echo "$project $(git ls-remote "https://github.com/cutefishos/$project.git" HEAD | cut -f 1)" >> commits
+            echo "$project $(git ls-remote "https://github.com/rasbora-os/${project/cutefish/rasbora}.git" HEAD | cut -f 1)" >> commits
           done < versions
           cat commits
 
@@ -179,7 +179,7 @@ jobs:
           echo "$COMMITS" | while read -r project commit; do
             [[ " $PROJECTS " == *" $project "* ]] || continue
             git init --quiet "$project"
-            git -C "$project" fetch --quiet --depth 1 "https://github.com/cutefishos/$project.git" "$commit"
+            git -C "$project" fetch --quiet --depth 1 "https://github.com/rasbora-os/${project/cutefish/rasbora}.git" "$commit"
             git -C "$project" checkout --quiet --detach FETCH_HEAD
           done
 
@@ -232,9 +232,9 @@ jobs:
               # Build dependencies that are not built here come from the
               # last publish.
               if [[ -n "$REUSE" ]]; then
-                curl -fsSL -o /usr/share/keyrings/cutefish.asc "$PUBLISHED/cutefish.asc"
-                echo "deb [signed-by=/usr/share/keyrings/cutefish.asc] $PUBLISHED $SUITE main" \
-                  > /etc/apt/sources.list.d/cutefish.list
+                curl -fsSL -o /usr/share/keyrings/rasbora.asc "$PUBLISHED/rasbora.asc"
+                echo "deb [signed-by=/usr/share/keyrings/rasbora.asc] $PUBLISHED $SUITE main" \
+                  > /etc/apt/sources.list.d/rasbora.list
                 apt-get update
               fi
 
@@ -300,7 +300,7 @@ jobs:
           COMMIT: ${{ steps.commit.outputs.commit }}
         run: |
           git init --quiet cutefish-webkit
-          git -C cutefish-webkit fetch --quiet --depth 1 https://github.com/cutefishos/cutefish-webkit.git "$COMMIT"
+          git -C cutefish-webkit fetch --quiet --depth 1 https://github.com/rasbora-os/rasbora-webkit.git "$COMMIT"
           git -C cutefish-webkit checkout --quiet --detach FETCH_HEAD
 
       - name: Build
@@ -464,7 +464,7 @@ jobs:
       - name: Upload repository
         uses: actions/upload-artifact@v7
         with:
-          name: cutefish-debian-13
+          name: rasbora-debian-13
           path: repo/
           if-no-files-found: error
           retention-days: 7
@@ -488,14 +488,14 @@ jobs:
       - name: Download repository
         uses: actions/download-artifact@v8
         with:
-          name: cutefish-debian-13
+          name: rasbora-debian-13
           path: repo
 
       - name: Install
         run: |
           signed=trusted=yes
           if [[ -f "repo/dists/$SUITE/InRelease" ]]; then
-            signed=signed-by=/repo/cutefish.asc
+            signed=signed-by=/repo/rasbora.asc
           fi
           docker run --rm \
             -v "$PWD/repo:/repo:ro" \
@@ -504,7 +504,7 @@ jobs:
             -e DEBIAN_FRONTEND=noninteractive \
             debian:trixie \
             bash -euo pipefail -c '
-              echo "deb [$SIGNED] file:/repo $SUITE main" > /etc/apt/sources.list.d/cutefish.list
+              echo "deb [$SIGNED] file:/repo $SUITE main" > /etc/apt/sources.list.d/rasbora.list
               apt-get update
               apt-get install -y cutefish-desktop cutefish-webkit
               dpkg -l | grep cutefish
@@ -528,7 +528,7 @@ jobs:
       - name: Download repository
         uses: actions/download-artifact@v8
         with:
-          name: cutefish-debian-13
+          name: rasbora-debian-13
           path: repo
 
       - name: Publish
@@ -548,7 +548,7 @@ jobs:
           # ones are removed only after the indexes stop naming them.
           s3 sync "repo/pool/$SUITE" "s3://$BUCKET/debian/pool/$SUITE"
           s3 sync "repo/dists/$SUITE" "s3://$BUCKET/debian/dists/$SUITE" --delete
-          s3 cp repo/cutefish.asc "s3://$BUCKET/debian/cutefish.asc"
+          s3 cp repo/rasbora.asc "s3://$BUCKET/debian/rasbora.asc"
           packaging/web/publish.sh "$BUCKET"
           s3 sync "repo/pool/$SUITE" "s3://$BUCKET/debian/pool/$SUITE" --delete
 

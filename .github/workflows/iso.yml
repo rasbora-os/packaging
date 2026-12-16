@@ -60,7 +60,7 @@ jobs:
           STAMP: ${{ needs.stamp.outputs.stamp }}
         run: |
           version="$(awk '$1 == "cutefish-desktop" { print $2 }' versions)"
-          echo "NAME=cutefish-$version-nightly-$STAMP-${{ matrix.arch }}" >> "$GITHUB_ENV"
+          echo "NAME=rasbora-$version-nightly-$STAMP-${{ matrix.arch }}" >> "$GITHUB_ENV"
 
       - name: Build ISO
         run: |
@@ -108,50 +108,59 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  # One release holds the ISOs of every architecture built at the same time.
+  release:
+    name: Release
+    needs: [stamp, build]
+    if: ${{ !cancelled() && needs.stamp.result == 'success' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download ISOs
+        uses: actions/download-artifact@v8
+        with:
+          pattern: rasbora-*
+          path: iso
+          merge-multiple: true
+
       - name: Publish
         env:
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: auto
-          BUCKET: cutefish-deb
-          KEEP: 1
+          GH_TOKEN: ${{ github.token }}
+          STAMP: ${{ needs.stamp.outputs.stamp }}
+          KEEP: 3
         run: |
-          if [[ -z "$R2_ACCOUNT_ID" ]]; then
-            echo "R2 is not configured; skipping."
-            exit 0
+          if ! compgen -G "iso/*.iso" > /dev/null; then
+            echo "No ISO was built." >&2
+            exit 1
           fi
-          s3() { aws s3 --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" "$@"; }
+          tag="nightly-$STAMP"
+          gh release create "$tag" iso/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "Rasbora nightly $STAMP" \
+            --notes "Live ISOs of Rasbora on Debian 13, built from the latest code. They are meant for testing.
 
-          # R2 now and then fails a large multipart upload (InvalidPart, or a
-          # first-byte timeout); the same upload goes through when repeated.
-          for file in "$NAME.iso" "$NAME.iso.sha256" "$NAME.packages"; do
-            for attempt in 1 2 3; do
-              s3 cp "iso/$file" "s3://$BUCKET/iso/nightly/$file" && break
-              if (( attempt == 3 )); then
-                exit 1
-              fi
-              echo "Upload of $file failed; trying again."
-              sleep 30
-            done
-          done
-          echo "$NAME" > LATEST
-          s3 cp LATEST "s3://$BUCKET/iso/nightly/LATEST-${{ matrix.arch }}"
+          Check an ISO with its checksum, then verify that this repository's workflow built it:
 
-          # Only the newest uploads of this architecture stay.
-          s3 ls "s3://$BUCKET/iso/nightly/" | awk '/-${{ matrix.arch }}\.iso$/ { print $1 " " $2 " " $4 }' | sort -r \
-            | tail -n +$((KEEP + 1)) | while read -r _ _ old; do
-                old="${old%.iso}"
-                for file in "$old.iso" "$old.iso.sha256" "$old.packages"; do
-                  s3 rm "s3://$BUCKET/iso/nightly/$file"
-                done
+          \`\`\`
+          sha256sum -c NAME.iso.sha256
+          gh attestation verify NAME.iso --repo $GITHUB_REPOSITORY
+          \`\`\`"
+
+          # Only the newest nightly releases stay.
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName -q '.[].tagName' \
+            | grep '^nightly-' | sort -r | tail -n +$((KEEP + 1)) \
+            | while read -r old; do
+                gh release delete "$old" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
               done
-          s3 ls "s3://$BUCKET/iso/nightly/"
 
   # The front page lists the newest ISO of every architecture.
   pages:
     name: Front page
-    needs: build
+    needs: release
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
 
@@ -165,7 +174,8 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto
-          BUCKET: cutefish-deb
+          BUCKET: rasbora-deb
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [[ -z "$R2_ACCOUNT_ID" ]]; then
             echo "R2 is not configured; skipping."

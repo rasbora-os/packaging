@@ -1,6 +1,6 @@
 # packaging
 
-Distribution packaging for the Cutefish desktop. The project repositories carry
+Distribution packaging for the Rasbora desktop. The project repositories carry
 no packaging of their own; it all lives here.
 
 - `versions` lists each project's upstream version.
@@ -64,18 +64,23 @@ rest from the last publish as they are; a change to `versions` or
 `debian/build.sh` rebuilds everything:
 
 ```
-sudo curl -fsSLo /etc/apt/keyrings/cutefish.asc https://download.cutefish.org/debian/cutefish.asc
-echo "deb [signed-by=/etc/apt/keyrings/cutefish.asc] https://download.cutefish.org/debian trixie-nightly main" \
-  | sudo tee /etc/apt/sources.list.d/cutefish.list
+sudo curl -fsSLo /etc/apt/keyrings/rasbora.asc https://rasbora.rootxploit.io.vn/debian/rasbora.asc
+echo "deb [signed-by=/etc/apt/keyrings/rasbora.asc] https://rasbora.rootxploit.io.vn/debian trixie-nightly main" \
+  | sudo tee /etc/apt/sources.list.d/rasbora.list
 sudo apt update
 sudo apt install cutefish-desktop
 ```
 
+The repository is served from the R2 bucket `rasbora-deb`, and signed with the
+key in the `APT_SIGNING_KEY` secret, whose public half is
+`iso/config/archives/rasbora.key`.
+
 ## ISO
 
-The ISO installs `cutefish-desktop` from download.cutefish.org. CI builds it for
-amd64 and arm64 after each package publish; to build it locally for the
-machine's architecture, as root:
+The ISO installs `cutefish-desktop` from rasbora.rootxploit.io.vn. CI builds it
+for amd64 and arm64 after each package publish and publishes both in a
+`nightly-<time>` prerelease of this repository, keeping the last three; to
+build it locally for the machine's architecture, as root:
 
 ```shell
 iso/build.sh
@@ -92,7 +97,7 @@ Change the project's line in `versions` and add a matching entry to its
 `debian/changelog` with `dch`.
 
 cutefish-release, built with the cutefish-desktop metapackage, names the
-system Cutefish in `/usr/lib/os-release` and takes its version from
+system Rasbora in `/usr/lib/os-release` and takes its version from
 cutefish-desktop's, so releasing the desktop releases the system. It keeps
 Debian's `VERSION_CODENAME`, which changes only when the Debian base moves to
 its next release.

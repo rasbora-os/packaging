@@ -12,8 +12,8 @@ REPOSITORY="${GITHUB_REPOSITORY:-rasbora-os/packaging}"
 s3() { aws s3 --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" "$@"; }
 
 isos=()
-tag="$(gh release list --repo "$REPOSITORY" --limit 100 --json tagName -q '.[].tagName' \
-  | grep '^nightly-' | sort -r | head -n 1)" || true
+releases="$(gh release list --repo "$REPOSITORY" --limit 100 --json tagName -q '.[].tagName')"
+tag="$(grep '^nightly-' <<< "$releases" | sort -r | head -n 1)" || true
 if [[ -n "$tag" ]]; then
   base="https://github.com/$REPOSITORY/releases/download/$tag"
   while read -r name size built; do

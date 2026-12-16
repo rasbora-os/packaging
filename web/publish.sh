@@ -30,4 +30,4 @@ web="$(dirname "$0")"
 s3 cp "$web/favicon.svg" "s3://$BUCKET/favicon.svg" --content-type image/svg+xml
 s3 cp "$web/style.css" "s3://$BUCKET/style.css" --content-type text/css
 s3 cp "$web/site.js" "s3://$BUCKET/site.js" --content-type text/javascript
-s3 sync "$web/images" "s3://$BUCKET/images" --content-type image/png --delete
+s3 sync "$web/images" "s3://$BUCKET/images" --delete

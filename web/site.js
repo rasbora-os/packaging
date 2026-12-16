@@ -163,9 +163,31 @@ function quickSearch() {
     button.addEventListener("click", () => {
       input.value = button.dataset.sample;
       update();
+      input.focus({ preventScroll: true });
     });
   }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && document.activeElement !== input) {
+      event.preventDefault();
+      input.focus();
+      input.select();
+    }
+  });
   update();
+}
+
+// [data-animate] elements get the class "shown" once they scroll into view.
+function animateOnView() {
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("shown");
+        seen.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.4 });
+  for (const element of document.querySelectorAll("[data-animate]"))
+    seen.observe(element);
 }
 
 // Each [data-tabs] group selects one of the elements its buttons name in
@@ -212,3 +234,4 @@ quickSearch();
 tabs();
 copyButtons();
 localTimes();
+animateOnView();

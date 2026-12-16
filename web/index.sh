@@ -27,7 +27,7 @@ page_head() {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="/style.css">
 <script src="/site.js" defer></script>
 </head>
@@ -41,7 +41,7 @@ page_head() {
 <a href="#install">Install</a>
 <a href="$ORGANIZATION">GitHub</a>
 </div>
-<a class="button dark lift" href="#install">Download $ARROW</a>
+<a class="button ink lift" href="#install">Download $ARROW</a>
 </div>
 </nav>
 EOF
@@ -50,40 +50,45 @@ EOF
 hero() {
   cat << EOF
 <header id="top" class="hero wrap">
-<a class="pill reveal" href="#features">Quick Search now finds your agent conversations<span>New</span></a>
+<a class="kicker reveal" href="#features"><span>New</span>Quick Search now finds your agent conversations</a>
 <h1 class="reveal">Find anything. <em>Even what you asked your agent.</em></h1>
-<p class="lead reveal">Rasbora is a Linux desktop on Debian 13, grown from Cutefish. Press
-Meta+Space for apps, settings, sums and every Claude Code and Codex conversation on your
-computer.</p>
-<div class="actions reveal">
-<a class="button dark big lift" href="#install">Get Rasbora</a>
-<a class="button soft big lift" href="#search">Try Quick Search here</a>
+<div class="side reveal">
+<p class="lead">Rasbora is a Linux desktop on Debian 13, grown from Cutefish. Press Meta+Space for
+apps, settings, sums and every Claude Code and Codex conversation on your computer.</p>
+<div class="actions">
+<a class="button ink big lift" href="#install">Get Rasbora</a>
+<a class="button outline big lift" href="#search">Try it below</a>
+</div>
 </div>
 </header>
 
 <section id="search">
-<div class="stage reveal">
-<div class="menubar">
-<img src="/favicon.svg" alt="">
-<b>Desktop</b><span class="dim wide">File</span><span class="dim wide">Edit</span><span class="dim wide">View</span>
-<span class="clock">Wed 9:41</span>
+<div class="desktop reveal">
+<img src="/images/desktop.webp" width="1999" height="1333" alt="The Rasbora desktop: the menu bar, a wallpaper of peach water lilies on teal, and the Dock">
+<div class="overlay">
+<div class="panel">
+<label>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="quick-search" value="dark" placeholder="Quick Search" aria-label="Quick Search" autocomplete="off" spellcheck="false">
+<kbd>/</kbd>
+</label>
+<div id="results" class="results" role="listbox" aria-label="Results"></div>
 </div>
-<p class="samples">Type below, or pick one:
+<div id="opened" class="opened" hidden></div>
+</div>
+</div>
+<div class="samples">Try:
 <button type="button" data-sample="recipe">recipe</button>
 <button type="button" data-sample="csv tests">csv tests</button>
 <button type="button" data-sample="dark mode">dark mode</button>
 <button type="button" data-sample="1440 / 3">1440 / 3</button>
 <button type="button" data-sample="thanh toan">thanh toan</button>
-</p>
-<div class="panel">
-<label>
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-<input id="quick-search" value="dark" placeholder="Quick Search" aria-label="Quick Search" autocomplete="off" spellcheck="false">
-</label>
-<div id="results" class="results" role="listbox" aria-label="Results"></div>
 </div>
-<div id="opened" class="opened" hidden></div>
-<p class="hint">↑ ↓ to choose · Return to open · a sketch of Quick Search with made-up conversations, running in this page</p>
+<p class="hint">↑ ↓ to choose, Return to open. A sketch of Quick Search running in this page, with made-up conversations.</p>
+<div class="numbers wrap">
+<div><b>Meta+Space</b><span>from anywhere, for anything</span></div>
+<div><b>0.43 s</b><span>to the first frame on NVIDIA, was 4.1 s</span></div>
+<div><b>In memory</b><span>is all Quick Search keeps of your conversations</span></div>
 </div>
 </section>
 EOF
@@ -92,56 +97,55 @@ EOF
 features() {
   cat << EOF
 <section id="features" class="block wrap">
-<h2>Everything Cutefish was. And then some.</h2>
-<p class="intro">Rasbora keeps Cutefish's compositor, toolkit and apps, and adds what we missed every day.</p>
-<div class="features">
-<div class="tabs" data-tabs role="tablist">
-<button type="button" role="tab" aria-selected="true" data-show="feature-conversations"><span class="name">Your agent conversations<span class="tag">New</span></span><span class="about">Search everything you and Claude Code or Codex said, from the terminal or their apps. Return picks up where you left off.</span></button>
-<button type="button" role="tab" aria-selected="false" data-show="feature-search"><span class="name">Quick Search<span class="tag">New</span></span><span class="about">Meta+Space for apps, Settings pages and sums, accents or not.</span></button>
-<button type="button" role="tab" aria-selected="false" data-show="feature-nvidia"><span class="name">Faster start on NVIDIA<span class="tag">New</span></span><span class="about">The first frame in under half a second, with no shader compile after the first start.</span></button>
-<button type="button" role="tab" aria-selected="false" data-show="feature-control"><span class="name">Agents at the controls<span class="tag">From Cutefish</span></span><span class="about">Let an agent use the computer, after asking, with Stop always in reach.</span></button>
+<div class="heading">
+<h2>Everything Cutefish was, <em>and then some.</em></h2>
+<p>Rasbora keeps Cutefish's compositor, toolkit and apps, and adds what we missed every day.</p>
 </div>
-<div class="view">
-<figure id="feature-conversations">
-<img src="/images/privacy.png" width="1350" height="1230" alt="Settings, Privacy: the switch that lets Quick Search find Claude Code and Codex conversations">
-<figcaption>On by default; one switch in Settings › Privacy turns it off. What it reads stays in memory.</figcaption>
-</figure>
-<div id="feature-search" class="facts" hidden>
-<div class="keys"><kbd>Meta</kbd><span>+</span><kbd class="wide">Space</kbd></div>
-<div><b>Apps</b> by name, even half typed</div>
-<div><b>Settings pages</b> by what they hold: “dark mode” opens Appearance</div>
-<div><b>Sums</b> answered as you type: 1440 / 3 = 480</div>
-<div><b>No accents needed</b>: “cai dat” finds “Cài đặt”</div>
+<div class="bento">
+<div class="tile dark conversations">
+<span class="tag">New in Rasbora</span>
+<h3>Your agent conversations, one keystroke away</h3>
+<p>Search everything you and Claude Code or Codex said, from the terminal or their apps. Return
+reopens the conversation in its own folder, right where you left off. One switch in Settings ›
+Privacy turns it off.</p>
+<img src="/images/privacy.png" width="1350" height="1230" alt="Settings, Privacy: the switch that lets Quick Search find Claude Code and Codex conversations" loading="lazy">
 </div>
-<div id="feature-nvidia" class="bars" hidden>
-<p class="label">GTX 1660 SUPER · driver 595 · shader cache emptied</p>
-<p class="note">From start to the first frame</p>
-<div class="bar"><div class="legend"><span>Cutefish</span><b>4.1 s</b></div><div class="track"><div class="fill" style="width: 100%"></div></div></div>
-<div class="bar"><div class="legend"><span>Rasbora, from the second start</span><b>0.43 s</b></div><div class="track"><div class="fill ours" style="width: 10.5%"></div></div></div>
-<p class="after">The renderer's linked programs are kept as driver binaries in ~/.cache, so the
-compositor and the login screen skip NVIDIA's shader compiler on every start after the first.</p>
+<div class="tile peach search">
+<span class="tag">New in Rasbora</span>
+<h3>Quick Search</h3>
+<div class="keys"><kbd>Meta</kbd><kbd class="wide">Space</kbd></div>
+<ul>
+<li>Apps, even half typed</li>
+<li>Settings by what they hold</li>
+<li>Sums as you type</li>
+<li>“cai dat” finds “Cài đặt”</li>
+</ul>
 </div>
-<div id="feature-control" class="dialog" hidden>
-<h3>Let “Claude Code” control this computer?</h3>
+<div class="tile dark nvidia" data-animate>
+<span class="tag">New in Rasbora</span>
+<h3>Faster on NVIDIA</h3>
+<p>Shaders are kept as driver binaries, so every start after the first skips the compiler.</p>
+<div class="bar"><div class="legend"><span>Cutefish</span><b>4.1 s</b></div><div class="track"><div class="fill" style="--to: 100%"></div></div></div>
+<div class="bar"><div class="legend"><span>Rasbora</span><b>0.43 s</b></div><div class="track"><div class="fill ours" style="--to: 10.5%"></div></div></div>
+</div>
+<div class="tile control">
+<span class="tag">From Cutefish</span>
+<h3>Agents at the controls</h3>
+<p>Let an agent use the computer, after asking, with Stop always in the menu bar.</p>
+<div class="dialog">
+<b>Let “Claude Code” control this computer?</b>
 <p>It will see your screen and use the pointer and keyboard until you stop it with the Stop
-button in the menu bar. Using the pointer or keyboard yourself pauses it, and it cannot answer
-system dialogs like this one.</p>
-<label class="remember"><input type="checkbox">Always allow this app</label>
+button in the menu bar.</p>
 <div class="choices"><span>Cancel</span><span class="allow">Allow</span></div>
 </div>
 </div>
+<div class="tile base">
+<span class="tag">From Cutefish</span>
+<h3>Still all of one piece</h3>
+<p>Its own Wayland compositor and one native C++ and Skia toolkit, on plain Debian 13 with apt.</p>
+<div class="chips"><span>Files</span><span>Settings</span><span>Terminal</span><span>Text Editor</span><span>Preview</span><span>Video Player</span><span>Calendar</span><span>Calculator</span><span>Clock</span><span>Disk Utility</span><span>System Monitor</span></div>
 </div>
-</section>
-
-<section class="block wrap">
-<h2>Still all of one piece.</h2>
-<p class="intro">Under the new parts is the desktop Cutefish wrote from scratch in C++ and Skia.</p>
-<div class="cards">
-<div class="lift"><h3>Its own compositor</h3><p>Wayland window management, effects, the menu bar, Dock and lock screen, in one process.</p></div>
-<div class="lift"><h3>One native toolkit</h3><p>Files, Settings, Terminal, Calendar and eight more apps share the same controls and the same speed.</p></div>
-<div class="lift"><h3>Plain Debian 13</h3><p>apt and every Debian package, with Rasbora's own rebuilt and signed every night.</p></div>
 </div>
-<img class="shot" src="/images/appearance.png" width="1350" height="1230" alt="Settings, Appearance: light, dark or automatic, and the accent colours" loading="lazy">
 </section>
 EOF
 }
@@ -149,10 +153,12 @@ EOF
 install_section() {
   cat << EOF
 <section id="install" class="block wrap install">
-<h2>Get Rasbora.</h2>
-<p class="intro">Rasbora $VERSION is built from the latest code every night and meant for testing:
+<div class="heading">
+<h2>Get <em>Rasbora.</em></h2>
+<p>Rasbora $VERSION is built from the latest code every night and meant for testing:
 nothing here is a stable release yet. <a href="$REPOSITORY/releases">The releases</a> keep the
 last few.</p>
+</div>
 <div class="switch" data-tabs role="tablist">
 <button type="button" role="tab" aria-selected="true" data-show="install-iso">Live USB</button>
 <button type="button" role="tab" aria-selected="false" data-show="install-apt">Debian 13</button>
@@ -225,10 +231,10 @@ iso_file() {
   cat << EOF
 <div id="iso-$arch"$hidden>
 <p class="who">$who</p>
-<p class="title display">Rasbora $VERSION nightly</p>
+<p class="title serif">Rasbora $VERSION nightly</p>
 <p class="meta">$human &middot; built <time datetime="$stamp">$built</time></p>
 <div class="links">
-<a class="button orange lift" href="$url/$name.iso">Download $arch ISO</a>
+<a class="button peach lift" href="$url/$name.iso">Download $arch ISO</a>
 <a href="$url/$name.iso.sha256">SHA-256</a>
 <a href="$url/$name.packages">Package list</a>
 </div>
@@ -241,7 +247,7 @@ foot() {
 <footer>
 <div class="wrap top">
 <div class="about">
-<div class="name display"><img src="/favicon.svg" alt="">Rasbora</div>
+<div class="name serif"><img src="/favicon.svg" alt="">Rasbora</div>
 <p>A small, quick Linux desktop that finds anything, open source under the BSD-3-Clause licence.</p>
 <a class="button light lift" href="#install">Download</a>
 </div>

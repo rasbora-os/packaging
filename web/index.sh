@@ -11,6 +11,9 @@ FINGERPRINT="9010 417C E59E A4CC E377  83C1 B06C 76A4 65B2 EE73"
 REPOSITORY="https://github.com/rasbora-os/packaging"
 ORGANIZATION="https://github.com/rasbora-os"
 SITE="https://rasbora.rootxploit.io.vn"
+# The pages are cached by Cloudflare, so each asset's link changes with its contents.
+STYLE="$(sha256sum "$(dirname "$0")/style.css" | cut -c1-12)"
+SCRIPT="$(sha256sum "$(dirname "$0")/site.js" | cut -c1-12)"
 VERSION="$(awk '$1 == "cutefish-desktop" { print $2 }' "$(dirname "$0")/../versions")"
 
 ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>'
@@ -28,8 +31,8 @@ page_head() {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="/style.css">
-<script src="/site.js" defer></script>
+<link rel="stylesheet" href="/style.css?$STYLE">
+<script src="/site.js?$SCRIPT" defer></script>
 </head>
 <body>
 <nav>

@@ -70,14 +70,14 @@ nav .links + .button { margin-left: 0; }
 
 /* The desktop, with Quick Search on it */
 #search { margin-top: clamp(36px, 6vw, 64px); padding: 0 clamp(10px, 2.5vw, 32px); }
-.desktop { position: relative; max-width: 1280px; margin: 0 auto; border-radius: clamp(14px, 2.4vw, 26px); overflow: hidden; box-shadow: 0 40px 90px -30px rgba(14, 47, 52, 0.55), 0 0 0 1px rgba(14, 47, 52, 0.08); background: var(--teal); }
+.desktop { position: relative; max-width: 960px; margin: 0 auto; border-radius: clamp(14px, 2.4vw, 26px); overflow: hidden; box-shadow: 0 40px 90px -30px rgba(14, 47, 52, 0.55), 0 0 0 1px rgba(14, 47, 52, 0.08); background: var(--teal); }
 .desktop > img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.overlay { position: absolute; inset: 12% 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.panel { width: min(600px, calc(100% - 32px)); border-radius: 18px; background: rgba(246, 247, 249, 0.86); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.5) inset; overflow: hidden; color: #1f2328; }
+.overlay { position: absolute; inset: 13% 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.panel { width: min(520px, calc(100% - 24px)); border-radius: 18px; background: rgba(246, 247, 249, 0.86); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.5) inset; overflow: hidden; color: #1f2328; }
 .panel label { display: flex; align-items: center; gap: 14px; height: 58px; padding: 0 18px; }
 .panel input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; font: inherit; font-size: 20px; color: #1f2328; }
 .panel kbd { padding: 2px 8px; border-radius: 6px; background: rgba(0, 0, 0, 0.06); color: #6b7280; font-size: 12px; }
-.results { border-top: 1px solid rgba(0, 0, 0, 0.08); padding: 8px; max-height: 340px; overflow-y: auto; }
+.results { border-top: 1px solid rgba(0, 0, 0, 0.08); padding: 8px; max-height: min(300px, 44vw); overflow-y: auto; }
 .results:empty { display: none; }
 .results .section { padding: 10px 12px 4px; color: #6b7280; font-size: 12px; font-weight: 600; }
 .results .none { padding: 10px 14px; color: #6b7280; font-size: 15px; }
@@ -88,7 +88,7 @@ nav .links + .button { margin-left: 0; }
 .row .text span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .row .title { font-size: 15px; font-weight: 500; }
 .row .subtitle { font-size: 13px; opacity: 0.72; }
-.opened { width: min(600px, calc(100% - 32px)); padding: 12px 16px; border-radius: 12px; background: rgba(14, 47, 52, 0.88); color: #e3f0f1; font-family: "JetBrains Mono", monospace; font-size: 13px; white-space: pre-wrap; }
+.opened { width: min(520px, calc(100% - 24px)); padding: 12px 16px; border-radius: 12px; background: rgba(14, 47, 52, 0.88); color: #e3f0f1; font-family: "JetBrains Mono", monospace; font-size: 13px; white-space: pre-wrap; }
 .opened[hidden] { display: none; }
 .samples { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 22px 16px 0; color: var(--muted); font-size: 15px; }
 .samples button { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 14px; }
@@ -199,8 +199,19 @@ footer .fine a { color: #eaf3f3; }
   .numbers div + div { border-left: none; border-top: 1px solid var(--line); }
 }
 @media (max-width: 640px) {
-  .overlay { position: static; padding: 16px 0 18px; background: var(--teal); }
+  .overlay { inset: 9% 0 auto; gap: 8px; }
+  .panel { border-radius: 12px; }
+  .panel label { height: 40px; gap: 10px; padding: 0 12px; }
+  .panel label svg { width: 16px; height: 16px; }
+  .panel input { font-size: 16px; }
   .panel kbd { display: none; }
+  .results { padding: 4px; }
+  .results .section { padding: 4px 8px 2px; font-size: 10px; }
+  .row { gap: 8px; padding: 4px 8px; border-radius: 8px; }
+  .row .glyph { width: 24px; height: 24px; border-radius: 6px; font-size: 12px; }
+  .row .title { font-size: 13px; }
+  .row .subtitle { display: none; }
+  .opened { padding: 8px 10px; font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

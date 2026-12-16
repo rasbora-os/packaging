@@ -26,4 +26,8 @@ fi
 "$(dirname "$0")/index.sh" "${isos[@]}" > index.html
 s3 cp index.html "s3://$BUCKET/index.html"
 s3 cp index.html "s3://$BUCKET/debian/index.html"
-s3 cp "$(dirname "$0")/favicon.svg" "s3://$BUCKET/favicon.svg" --content-type image/svg+xml
+web="$(dirname "$0")"
+s3 cp "$web/favicon.svg" "s3://$BUCKET/favicon.svg" --content-type image/svg+xml
+s3 cp "$web/style.css" "s3://$BUCKET/style.css" --content-type text/css
+s3 cp "$web/site.js" "s3://$BUCKET/site.js" --content-type text/javascript
+s3 sync "$web/images" "s3://$BUCKET/images" --content-type image/png --delete

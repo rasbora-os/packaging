@@ -1,0 +1,15 @@
+#!/bin/sh
+
+set -e
+
+# live-build names every boot entry "Live system"; the menus show Rasbora
+# instead. Binary hooks run after the menus are written, in the image's
+# directory.
+for menu in boot/grub/grub.cfg isolinux/live.cfg; do
+    [ -f "$menu" ] || continue
+    sed -i \
+        -e 's/Live system ([a-z0-9]* fail-safe mode)/Rasbora (fail-safe mode)/' \
+        -e 's/Live system ([a-z0-9]*)/Rasbora/' \
+        -e 's/Live system/Rasbora/' \
+        "$menu"
+done

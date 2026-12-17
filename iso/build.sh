@@ -31,6 +31,8 @@ lb config \
     --archive-areas "main contrib non-free-firmware" \
     --apt-recommends false \
     --debootstrap-options "--include=ca-certificates" \
+    --iso-application "Rasbora" \
+    --iso-volume "Rasbora" \
     --bootappend-live "boot=live components quiet loglevel=3 splash plymouth.force-scale=1 username=rasbora hostname=rasbora nouveau.atomic=1"
 
 lb build

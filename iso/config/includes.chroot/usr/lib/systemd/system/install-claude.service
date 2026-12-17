@@ -1,0 +1,20 @@
+# Installs Claude Desktop and Claude Code from Anthropic's archive on an
+# installed system's first boots, retrying until it is online. The image only
+# carries the archive, since the packages are Anthropic's to distribute.
+[Unit]
+Description=Install Claude Desktop and Claude Code
+ConditionKernelCommandLine=!boot=live
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+ExecStart=/usr/libexec/install-claude
+Restart=on-failure
+RestartSec=2min
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

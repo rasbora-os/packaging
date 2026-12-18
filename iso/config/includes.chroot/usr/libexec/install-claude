@@ -2,9 +2,16 @@
 
 set -e
 
-# A power loss during an earlier attempt leaves dpkg half done, and apt
-# refuses to install anything until it is finished.
-dpkg --configure -a
-apt-get update
-apt-get install --yes --fix-broken claude-desktop claude-code
+installed() {
+    [ "$(dpkg-query -W -f '${db:Status-Abbrev}\n' claude-desktop claude-code 2>/dev/null | grep -c '^ii')" = 2 ]
+}
+
+# The installer downloads them when it has network.
+if ! installed; then
+    # A power loss during an earlier attempt leaves dpkg half done, and apt
+    # refuses to install anything until it is finished.
+    dpkg --configure -a
+    apt-get update
+    apt-get install --yes --fix-broken claude-desktop claude-code
+fi
 systemctl disable install-claude.service

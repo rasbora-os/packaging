@@ -1,0 +1,11 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: codex
+Source: https://github.com/openai/codex
+
+Files: *
+Copyright: the codex authors
+License: Apache-2.0
+
+License: Apache-2.0
+ See https://github.com/openai/codex/blob/HEAD/LICENSE for the license text of the release this
+ package carries.

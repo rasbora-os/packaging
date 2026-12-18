@@ -1,0 +1,38 @@
+#!/usr/bin/make -f
+
+SHELL = /bin/bash
+
+include /usr/share/dpkg/architecture.mk
+
+PROGRAM = $(shell dpkg-parsechangelog -S Source)
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+# The release is one executable, whatever it is called in the tarball.
+override_dh_auto_build:
+	read -r url sha256 <<< "$$(awk '$$1 == "$(DEB_HOST_ARCH)" { print $$2, $$3 }' debian/pins)"; \
+	test -n "$$url"; \
+	curl -fsSL --retry 3 -o release.tar.gz "$$url"; \
+	echo "$$sha256  release.tar.gz" | sha256sum --check --quiet; \
+	mkdir release; \
+	tar -xzf release.tar.gz -C release; \
+	test "$$(find release -type f | wc -l)" = 1; \
+	mv "$$(find release -type f)" release/program
+
+override_dh_auto_test:
+
+override_dh_auto_install:
+	install -D -m 755 release/program debian/$(PROGRAM)/usr/bin/$(PROGRAM)
+
+# The binaries carry their own payload, which stripping would damage.
+override_dh_strip:
+
+override_dh_shlibdeps:
+
+override_dh_dwz:
+
+override_dh_auto_clean:
+	rm -rf release release.tar.gz

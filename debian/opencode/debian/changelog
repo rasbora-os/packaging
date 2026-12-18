@@ -1,0 +1,5 @@
+opencode (2.6.3) UNRELEASED; urgency=medium
+
+  * Package the 2.6.3 release, so that it is updated with the rest of the system.
+
+ -- Reion Wong <reionwong@gmail.com>  Fri, 18 Dec 2026 12:00:00 +0800

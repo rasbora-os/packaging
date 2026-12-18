@@ -1,0 +1,19 @@
+Source: codex
+Section: devel
+Priority: optional
+Maintainer: Reion Wong <reionwong@gmail.com>
+Build-Depends: debhelper-compat (= 13), ca-certificates, curl
+Standards-Version: 4.7.2
+Homepage: https://github.com/openai/codex
+Rules-Requires-Root: no
+
+Package: codex
+Architecture: amd64 arm64
+Depends: ${misc:Depends}, libc6, ca-certificates
+Recommends: bubblewrap
+Description: OpenAI's coding agent for the terminal
+ Codex reads and edits the code in a directory, runs commands and answers
+ questions about it, from the terminal. It signs in with a ChatGPT account
+ or an API key.
+ .
+ This package repackages the upstream release binary without changes.

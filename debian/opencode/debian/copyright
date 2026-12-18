@@ -1,0 +1,11 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: opencode
+Source: https://github.com/anomalyco/opencode
+
+Files: *
+Copyright: the opencode authors
+License: MIT
+
+License: MIT
+ See https://github.com/anomalyco/opencode/blob/HEAD/LICENSE for the license text of the release this
+ package carries.

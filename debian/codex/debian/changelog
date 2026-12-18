@@ -1,0 +1,5 @@
+codex (0.179.0) UNRELEASED; urgency=medium
+
+  * Package the 0.179.0 release, so that it is updated with the rest of the system.
+
+ -- Reion Wong <reionwong@gmail.com>  Fri, 18 Dec 2026 12:00:00 +0800

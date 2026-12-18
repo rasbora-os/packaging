@@ -1,0 +1,18 @@
+Source: opencode
+Section: devel
+Priority: optional
+Maintainer: Reion Wong <reionwong@gmail.com>
+Build-Depends: debhelper-compat (= 13), ca-certificates, curl
+Standards-Version: 4.7.2
+Homepage: https://github.com/anomalyco/opencode
+Rules-Requires-Root: no
+
+Package: opencode
+Architecture: amd64 arm64
+Depends: ${misc:Depends}, libc6, ca-certificates
+Description: open-source coding agent for the terminal
+ OpenCode reads and edits the code in a directory, runs commands and
+ answers questions about it, from the terminal. It works with many AI
+ models, hosted or local.
+ .
+ This package repackages the upstream release binary without changes.

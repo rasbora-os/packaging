@@ -1,0 +1,4 @@
+# The release's binary for each architecture, and its SHA-256, which GitHub
+# publishes as the asset's digest. debian/rules checks it after downloading.
+amd64 https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-linux-x64.tar.gz 26959fd66d96c5d9241d308725a98abfdece1937174198f5a400418b2f4a7d30
+arm64 https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-linux-arm64.tar.gz f540910c70ee7c5e2cc866c2bf7c2877a1f53bdf40e2b110ec0fdc8c643915b0

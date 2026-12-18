@@ -10,6 +10,7 @@ Rules-Requires-Root: no
 Package: opencode-desktop
 Architecture: amd64 arm64
 Depends: ${misc:Depends},
+         opencode,
          libc6,
          libgcc-s1,
          libstdc++6,
@@ -34,8 +35,8 @@ Depends: ${misc:Depends},
          libcairo2
 Description: OpenCode coding agent in a window
  OpenCode reads and edits the code in a directory, runs commands and
- answers questions about it. This is its desktop app, which carries its
- own copy of the command-line agent.
+ answers questions about it. This is its desktop app. It brings the
+ command-line agent with it, which Quick Search uses to reopen a chat.
  .
  This package repackages the upstream release without changes to its
  programs. Upstream names its package opencode, as the command-line

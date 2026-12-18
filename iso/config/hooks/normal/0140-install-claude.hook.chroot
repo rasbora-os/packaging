@@ -1,6 +1,0 @@
-#!/bin/sh
-
-set -e
-
-# Runs on the installed system only; the unit skips live boots.
-systemctl enable install-claude.service

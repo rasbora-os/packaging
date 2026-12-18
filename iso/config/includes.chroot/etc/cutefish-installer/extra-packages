@@ -1,4 +1,0 @@
-# Downloaded into the installed system while installing; without network
-# install-claude.service installs them on the first boot instead.
-claude-desktop
-claude-code

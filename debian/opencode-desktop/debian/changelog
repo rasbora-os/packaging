@@ -1,0 +1,5 @@
+opencode-desktop (2.6.3) UNRELEASED; urgency=medium
+
+  * Package the 2.6.3 desktop release beside the opencode command-line agent.
+
+ -- Reion Wong <reionwong@gmail.com>  Fri, 18 Dec 2026 17:00:00 +0700

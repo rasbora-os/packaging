@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "remove" ] \
+   && command -v apparmor_parser > /dev/null \
+   && aa-enabled --quiet 2> /dev/null \
+   && ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; }; then
+    printf 'profile opencode-rune-browser-engine {}\n' \
+        | apparmor_parser --remove > /dev/null 2>&1 || true
+fi
+
+#DEBHELPER#

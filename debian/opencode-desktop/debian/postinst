@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+# The profile lets the app's browser engine use user namespaces where
+# AppArmor restricts them; it is loaded only where AppArmor is running.
+if [ "$1" = "configure" ] \
+   && command -v apparmor_parser > /dev/null \
+   && aa-enabled --quiet 2> /dev/null \
+   && ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; }; then
+    apparmor_parser --replace --write-cache /etc/apparmor.d/opencode-rune-browser-engine || true
+fi
+
+#DEBHELPER#

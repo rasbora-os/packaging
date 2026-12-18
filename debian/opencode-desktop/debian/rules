@@ -1,0 +1,49 @@
+#!/usr/bin/make -f
+
+SHELL = /bin/bash
+
+include /usr/share/dpkg/architecture.mk
+
+PREFIX = debian/opencode-desktop/usr/lib/opencode-desktop
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+override_dh_auto_build:
+	read -r url sha256 <<< "$$(awk '$$1 == "$(DEB_HOST_ARCH)" { print $$2, $$3 }' debian/pins)"; \
+	test -n "$$url"; \
+	curl -fsSL --retry 3 -o release.deb "$$url"; \
+	echo "$$sha256  release.deb" | sha256sum --check --quiet; \
+	dpkg-deb -x release.deb release
+
+override_dh_auto_test:
+
+# The app finds the agent it carries at ../share/opencode/opencode-cli from
+# its own executable, so the two keep the release's layout under one prefix.
+override_dh_auto_install:
+	install -D -m 755 release/usr/bin/opencode $(PREFIX)/bin/opencode
+	install -D -m 755 release/usr/share/opencode/opencode-cli $(PREFIX)/share/opencode/opencode-cli
+	install -D -m 644 release/usr/share/opencode/opencode-cli.version $(PREFIX)/share/opencode/opencode-cli.version
+	install -D -m 644 release/usr/share/opencode/apparmor-profile debian/opencode-desktop/etc/apparmor.d/opencode-rune-browser-engine
+	for desktop in release/usr/share/applications/*.desktop; do \
+		sed 's|^Exec=/usr/bin/opencode |Exec=/usr/bin/opencode-desktop |' "$$desktop" \
+			> "debian/opencode-desktop/usr/share/applications/$$(basename "$$desktop")"; \
+	done
+	cp -r release/usr/share/icons debian/opencode-desktop/usr/share/
+	install -D -m 644 -t debian/opencode-desktop/usr/share/doc/opencode-desktop \
+		release/usr/share/doc/opencode/LICENSE \
+		release/usr/share/doc/opencode/THIRD_PARTY_NOTICES.md
+	ln -s ../lib/opencode-desktop/bin/opencode debian/opencode-desktop/usr/bin/opencode-desktop
+	ln -s ../../usr/lib/opencode-desktop/bin/opencode debian/opencode-desktop/opt/OpenCode/ai.opencode
+
+# The binaries carry their own payload, which stripping would damage.
+override_dh_strip:
+
+override_dh_shlibdeps:
+
+override_dh_dwz:
+
+override_dh_auto_clean:
+	rm -rf release release.deb

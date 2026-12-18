@@ -2,6 +2,9 @@
 
 set -e
 
+# A power loss during an earlier attempt leaves dpkg half done, and apt
+# refuses to install anything until it is finished.
+dpkg --configure -a
 apt-get update
-apt-get install --yes claude-desktop claude-code
+apt-get install --yes --fix-broken claude-desktop claude-code
 systemctl disable install-claude.service

@@ -36,6 +36,7 @@ Depends: accountsservice,
          cutefish-framework,
          ${misc:Depends},
          ${shlibs:Depends}
-Recommends: va-driver-all | va-driver,
+Recommends: iio-sensor-proxy,
+            va-driver-all | va-driver,
             systemd-coredump
 Description: Rasbora System Components

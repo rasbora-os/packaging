@@ -11,7 +11,8 @@ PROGRAM = $(shell dpkg-parsechangelog -S Source)
 
 override_dh_auto_configure:
 
-# The release is one executable, whatever it is called in the tarball.
+# Since 0.179 codex refuses to run, resume included, unless it finds the rest
+# of its package beside bin/codex.
 override_dh_auto_build:
 	read -r url sha256 <<< "$$(awk '$$1 == "$(DEB_HOST_ARCH)" { print $$2, $$3 }' debian/pins)"; \
 	test -n "$$url"; \
@@ -19,13 +20,14 @@ override_dh_auto_build:
 	echo "$$sha256  release.tar.gz" | sha256sum --check --quiet; \
 	mkdir release; \
 	tar -xzf release.tar.gz -C release; \
-	test "$$(find release -type f | wc -l)" = 1; \
-	mv "$$(find release -type f)" release/program
+	test -x release/bin/codex
 
 override_dh_auto_test:
 
 override_dh_auto_install:
-	install -D -m 755 release/program debian/$(PROGRAM)/usr/bin/$(PROGRAM)
+	mkdir -p debian/$(PROGRAM)/usr/lib/$(PROGRAM) debian/$(PROGRAM)/usr/bin
+	cp -a release/. debian/$(PROGRAM)/usr/lib/$(PROGRAM)/
+	ln -s ../lib/$(PROGRAM)/bin/$(PROGRAM) debian/$(PROGRAM)/usr/bin/$(PROGRAM)
 
 # The binaries carry their own payload, which stripping would damage.
 override_dh_strip:

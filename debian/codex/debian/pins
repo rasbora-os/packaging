@@ -1,4 +1,5 @@
-# The release's binary for each architecture, and its SHA-256, which GitHub
-# publishes as the asset's digest. debian/rules checks it after downloading.
-amd64 https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-x86_64-unknown-linux-musl.tar.gz 8b465d21c85547983e2b4c789f5c05075b746fcff7cd67455b65481c78c93e74
-arm64 https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-aarch64-unknown-linux-musl.tar.gz 822d7addc8c196cb61a6e34a6f5f95bbd8a60932c348784e70d6535582097a04
+# The release's packaged CLI for each architecture, and its SHA-256, which
+# GitHub publishes as the asset's digest. debian/rules checks it after
+# downloading.
+amd64 https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-unknown-linux-musl.tar.gz 415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf
+arm64 https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-aarch64-unknown-linux-musl.tar.gz 2e03124a73bd05e332fca1d82beccdcdc05890ec3629fba919aa4044bec7d179

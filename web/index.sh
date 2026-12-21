@@ -26,7 +26,7 @@ page_head() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rasbora: find anything, even what you asked your agent</title>
-<meta name="description" content="Rasbora is a Linux desktop on Debian 13, grown from Cutefish, with Quick Search for apps, settings, sums and your Claude Code and Codex conversations.">
+<meta name="description" content="Rasbora is a Linux desktop on Debian 13, grown from Cutefish, with Quick Search for apps, settings, sums and your Claude Code, Codex and OpenCode conversations.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,11 +53,11 @@ EOF
 hero() {
   cat << EOF
 <header id="top" class="hero wrap">
-<a class="kicker reveal" href="#features"><span>New</span>Quick Search now finds your agent conversations</a>
+<a class="kicker reveal" href="#features"><span>New</span>Quick Search now finds your Claude Code, Codex and OpenCode conversations</a>
 <h1 class="reveal">Find anything. <em>Even what you asked your agent.</em></h1>
 <div class="side reveal">
-<p class="lead">Rasbora is a Linux desktop on Debian 13, grown from Cutefish. Press Meta+Space for
-apps, settings, sums and every Claude Code and Codex conversation on your computer.</p>
+<p class="lead">Rasbora is a Linux desktop on Debian 13, grown from Cutefish. Press Option+Space for
+apps, settings, sums and every Claude Code, Codex and OpenCode conversation on your computer.</p>
 <div class="actions">
 <a class="button ink big lift" href="#install">Get Rasbora</a>
 <a class="button outline big lift" href="#search">Try it below</a>
@@ -86,10 +86,11 @@ apps, settings, sums and every Claude Code and Codex conversation on your comput
 <button type="button" data-sample="dark mode">dark mode</button>
 <button type="button" data-sample="1440 / 3">1440 / 3</button>
 <button type="button" data-sample="thanh toan">thanh toan</button>
+<button type="button" data-sample="rate limit">rate limit</button>
 </div>
 <p class="hint">↑ ↓ to choose, Return to open. A sketch of Quick Search running in this page, with made-up conversations.</p>
 <div class="numbers wrap">
-<div><b>Meta+Space</b><span>from anywhere, for anything</span></div>
+<div><b>Option+Space</b><span>from anywhere, for anything</span></div>
 <div><b>0.43 s</b><span>to the first frame on NVIDIA, was 4.1 s</span></div>
 <div><b>In memory</b><span>is all Quick Search keeps of your conversations</span></div>
 </div>
@@ -108,20 +109,23 @@ features() {
 <div class="tile dark conversations">
 <span class="tag">New in Rasbora</span>
 <h3>Your agent conversations, one keystroke away</h3>
-<p>Search everything you and Claude Code or Codex said, from the terminal or their apps. Return
-reopens the conversation in its own folder, right where you left off. One switch in Settings ›
-Privacy turns it off.</p>
-<img src="/images/privacy.png" width="1350" height="1230" alt="Settings, Privacy: the switch that lets Quick Search find Claude Code and Codex conversations" loading="lazy">
+<p>Search everything you and Claude Code, Codex or OpenCode said, from the terminal or their apps.
+Return reopens the conversation where you left off, in the agent's own app (Claude, ChatGPT or
+OpenCode Desktop) when it is installed, or in a terminal in its folder. Settings › Privacy picks
+the app, the terminal or asking each time for every agent, and one switch turns it all off. The
+installer offers each desktop app with its command-line agent.</p>
+<img src="/images/privacy.png" width="1350" height="1230" alt="Settings, Privacy: the switch that lets Quick Search find agent conversations" loading="lazy">
 </div>
 <div class="tile peach search">
 <span class="tag">New in Rasbora</span>
 <h3>Quick Search</h3>
-<div class="keys"><kbd>Meta</kbd><kbd class="wide">Space</kbd></div>
+<div class="keys"><kbd>Option</kbd><kbd class="wide">Space</kbd></div>
 <ul>
 <li>Apps, even half typed</li>
 <li>Settings by what they hold</li>
 <li>Sums as you type</li>
 <li>“cai dat” finds “Cài đặt”</li>
+<li>Claude Code, Codex and OpenCode chats</li>
 </ul>
 </div>
 <div class="tile dark nvidia" data-animate>
@@ -145,7 +149,7 @@ button in the menu bar.</p>
 <div class="tile base">
 <span class="tag">From Cutefish</span>
 <h3>Still all of one piece</h3>
-<p>Its own Wayland compositor and one native C++ and Skia toolkit, on plain Debian 13 with apt.</p>
+<p>Its own Wayland compositor and one native C++ and Skia toolkit, on plain Debian 13 with apt, with Clock, Calendar and Photos widgets on the desktop.</p>
 <div class="chips"><span>Files</span><span>Settings</span><span>Terminal</span><span>Text Editor</span><span>Preview</span><span>Video Player</span><span>Calendar</span><span>Calculator</span><span>Clock</span><span>Disk Utility</span><span>System Monitor</span></div>
 </div>
 </div>

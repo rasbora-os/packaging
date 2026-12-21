@@ -3,6 +3,7 @@
 
 const claude = "#d97757";
 const codex = "#1f2328";
+const opencode = "#2563eb";
 
 const catalog = [
   { section: "Applications", title: "Files", subtitle: "Application", keys: "file manager folders", glyph: "F", color: "#3b82f6", run: "cutefish-filemanager" },
@@ -13,11 +14,12 @@ const catalog = [
   { section: "Settings", title: "Appearance", subtitle: "Settings › theme, dark mode, accent color", keys: "theme dark mode light accent color", glyph: "A", color: "#06b6d4", run: "cutefish-settings -m appearance" },
   { section: "Settings", title: "Wi-Fi", subtitle: "Settings › wireless, network, password", keys: "wireless wlan network internet password", glyph: "W", color: "#2563eb", run: "cutefish-settings -m wlan" },
   { section: "Settings", title: "Keyboard Shortcuts", subtitle: "Settings › Keyboard", keys: "keys hotkeys custom commands", glyph: "⌘", color: "#6366f1", run: "cutefish-settings -m shortcuts" },
-  { section: "Settings", title: "Privacy", subtitle: "Settings › computer control, quick search, conversations", keys: "computer control agents quick search conversations claude codex", glyph: "P", color: "#3b82f6", run: "cutefish-settings -m privacy" },
-  { section: "Conversations", title: "Add a dark mode to the recipe app", subtitle: "Claude Code · recipes", keys: "theme css colors toggle", glyph: "✳", color: claude, run: "cd ~/recipes && claude --resume 0f3a9c21-demo" },
-  { section: "Conversations", title: "Đổi tên biến trong module thanh toán", subtitle: "Codex · shop-api", keys: "refactor rename payment checkout", glyph: "◎", color: codex, run: "cd ~/shop-api && codex resume 4b81e7d0-demo" },
-  { section: "Conversations", title: "Write tests for the CSV importer", subtitle: "Claude Code · ledger", keys: "csv import tests unit parser", glyph: "✳", color: claude, run: "cd ~/ledger && claude --resume a92c5e13-demo" },
-  { section: "Conversations", title: "Why is the website build slow", subtitle: "Codex · website", keys: "build slow ci cache performance", glyph: "◎", color: codex, run: "cd ~/website && codex resume d17f0b46-demo" },
+  { section: "Settings", title: "Privacy", subtitle: "Settings › computer control, quick search, conversations", keys: "computer control agents quick search conversations claude codex opencode", glyph: "P", color: "#3b82f6", run: "cutefish-settings -m privacy" },
+  { section: "Conversations", title: "Add a dark mode to the recipe app", subtitle: "Claude Code · recipes", keys: "theme css colors toggle", glyph: "✳", color: claude, run: "xdg-open claude://resume?session=0f3a9c21-demo" },
+  { section: "Conversations", title: "Đổi tên biến trong module thanh toán", subtitle: "Codex · shop-api", keys: "refactor rename payment checkout", glyph: "◎", color: codex, run: "xdg-open codex://threads/4b81e7d0-demo" },
+  { section: "Conversations", title: "Write tests for the CSV importer", subtitle: "Claude Code · ledger", keys: "csv import tests unit parser", glyph: "✳", color: claude, run: "xdg-open claude://resume?session=a92c5e13-demo" },
+  { section: "Conversations", title: "Why is the website build slow", subtitle: "Codex · website", keys: "build slow ci cache performance", glyph: "◎", color: codex, run: "xdg-open codex://threads/d17f0b46-demo" },
+  { section: "Conversations", title: "Add rate limiting to the gateway", subtitle: "OpenCode · gateway", keys: "rate limit throttle api requests", glyph: "◇", color: opencode, run: "xdg-open opencode://session/ses_demo01" },
 ];
 
 function fold(text) {

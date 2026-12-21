@@ -114,7 +114,7 @@ Return reopens the conversation where you left off, in the agent's own app (Clau
 OpenCode Desktop) when it is installed, or in a terminal in its folder. Settings › Privacy picks
 the app, the terminal or asking each time for every agent, and one switch turns it all off. The
 installer offers each desktop app with its command-line agent.</p>
-<img src="/images/privacy.png" width="1350" height="1230" alt="Settings, Privacy: the switch that lets Quick Search find agent conversations" loading="lazy">
+<img src="/images/privacy.png" width="1766" height="1202" alt="Settings, Privacy: the switch for agent conversations and, for Claude Code, Codex and OpenCode, where each one opens: its app, the terminal or ask each time" loading="lazy">
 </div>
 <div class="tile peach search">
 <span class="tag">New in Rasbora</span>
